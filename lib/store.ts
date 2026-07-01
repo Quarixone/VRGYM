@@ -22,7 +22,7 @@ function setItem<T>(key: string, value: T): void {
 
 // ─── Members ─────────────────────────────────────────────────────────────────
 export async function getMembers(): Promise<Member[]> {
-  const { data, error } = await supabase.from('members').select('*').order('created_at', { ascending: false })
+  const { data, error } = await supabase.from('members').select('*').order('createdAt', { ascending: false })
   if (error) {
     console.error('getMembers error:', error)
     return []
@@ -48,7 +48,7 @@ export async function getMemberById(id: string): Promise<Member | undefined> {
 
 // ─── Payments ─────────────────────────────────────────────────────────────────
 export async function getPayments(): Promise<Payment[]> {
-  const { data, error } = await supabase.from('payments').select('*').order('created_at', { ascending: false })
+  const { data, error } = await supabase.from('payments').select('*').order('date', { ascending: false })
   if (error) {
     console.error('getPayments error:', error)
     return []
@@ -62,14 +62,14 @@ export async function savePayment(payment: Payment): Promise<void> {
 }
 
 export async function getPaymentsByMember(memberId: string): Promise<Payment[]> {
-  const { data, error } = await supabase.from('payments').select('*').eq('memberId', memberId).order('created_at', { ascending: false })
+  const { data, error } = await supabase.from('payments').select('*').eq('memberId', memberId).order('date', { ascending: false })
   if (error) return []
   return data as Payment[]
 }
 
 export async function getTodayPayments(): Promise<Payment[]> {
   const today = new Date().toISOString().split('T')[0]
-  const { data, error } = await supabase.from('payments').select('*').like('date', `${today}%`).order('created_at', { ascending: false })
+  const { data, error } = await supabase.from('payments').select('*').like('date', `${today}%`).order('date', { ascending: false })
   if (error) return []
   return data as Payment[]
 }
