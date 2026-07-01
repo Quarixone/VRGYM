@@ -147,11 +147,6 @@ export default function AddMemberPage() {
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="birthDate">Date of Birth</Label>
-              <Input id="birthDate" type="date" value={form.birthDate}
-                onChange={e => set('birthDate', e.target.value)} className="h-11" />
-            </div>
 
             <div className="space-y-2">
               <Label>Sex</Label>
@@ -237,7 +232,7 @@ export default function AddMemberPage() {
                 id="fee"
                 type="number"
                 min="0"
-                placeholder="800"
+                placeholder="1000"
                 value={form.fee}
                 onChange={e => set('fee', e.target.value)}
                 required
